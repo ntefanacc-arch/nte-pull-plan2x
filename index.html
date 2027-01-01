@@ -34,6 +34,8 @@ canvas{grid-column:1;grid-row:1/-1;align-self:center;width:auto;height:auto;max-
 #list .st{width:55%;height:clamp(36px,6vh,64px);padding:0 12px;font-size:.85em}
 #save{height:clamp(44px,7vh,70px);font-size:clamp(16px,2.4vh,22px)}
 }
+main{-webkit-user-select:none;user-select:none}
+canvas::selection{background:transparent}
 </style>
 </head>
 <body>
@@ -104,6 +106,7 @@ const st=document.createElement('button');st.className='st';st.textContent=S[ch.
 row.append(name,st);return row}));
 draw();store();
 }
+c.onmousedown=c.onselectstart=e=>e.preventDefault();
 c.onclick=e=>{const r=c.getBoundingClientRect(),k=1080/r.width,X=(e.clientX-r.left)*k,Y=(e.clientY-r.top)*k;
 const i=boxes.findIndex(b=>X>=b.X&&X<=b.X+b.W&&Y>=b.Y&&Y<=b.Y+b.H);if(i>=0)cycle(i)};
 $('title').oninput=$('by').oninput=()=>{draw();store()};
